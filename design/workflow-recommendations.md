@@ -56,6 +56,11 @@
 > - 「政策合规 ❌ 缺口」有数据支撑且已有草案落点：Steam 新作 AI 披露率 10 月达 49.9%~54.3%、小游戏披露率反而更高（条目 30）——披露已成常态操作，规约 §6「从第一版如实勾选」方向被验证。
 > - 新增落地动作：资产审计加「AI 来源字段」+ AI 产物登记提示词版本（条目 29/27）；AI playtest 截图断言须覆盖表现层（条目 27「测试全绿但主角贴地爬行」）。
 
+> 2026-12-01 更新（12-01 雷达四路回报，daily/2026-12-01.md）：
+> - 「AI 2D 资产生成 ❌ 硬缺口」的下游环节可用 CPU 闭环：AI 像素清洗链成型——生成 → 确定性调色板粗洗（aseprite-reduce-colors）→ CNN 机检（pixel-artist-skill）→ 人修，粗洗与机检全 CPU 可进 CI 门（条目 9/4，配套图集校验条目 12）。
+> - 「多 agent 工作室」轻量版判定不变，但出现可直接对照的组织模板：49-agent 工作室 CLAUDE.md↔AGENTS.md 移植层（条目 2）。
+> - 政策面新增观察点：Steam 社区「Games Without AI」无 AI 认证游戏节（11-25~12-06），AI 披露 vs 社区认证呈双轨，对转化率的影响值得跟踪（条目 18）。
+
 ## 3. 推荐工作流（按优先级）
 
 ### 3.1 情报→实验闭环（最高优先，已具备全部件）
@@ -78,6 +83,8 @@
 4. **CI 批处理**：Gitea Actions 跑图集打包（free-tex-packer-cli）+ 资产审计，产物进 MinIO。
 5. **溯源入库**：每批记录 prompt/工具/模型/日期，存 MinIO `exp-source`（实验期）→ 沉淀时迁 `source-blend`/`source-aseprite`；**生成素材版权状态必须记录**（训练数据来源不明的不进正式资产）。
 
+> 2026-12-01 更新：第 3 段「本地标准化」出现专用工具链候选——aseprite-reduce-colors（OKLab k-means++ 确定性调色板缩减，201→24 色实测不糊轮廓）→ spritedash-mcp（图集缺陷校验 exit 0/1/2 直进 CI 门 + 导 Godot 4 frames.tres）→ pixel-artist-skill 的 29 万参 CNN 批评家（6 类像素缺陷机检）。三件全 CPU，与第 4 段 CI 批处理直接衔接（条目 9/12/4）。另：godotwright-gameoptimizer 的 audit→fix(dry_run)→bench→compare→keep/undo 闭环 + SARIF 性能预算门与 settle_gate 思路同构，预算 JSON 结构可直接抄（条目 11，llvmpipe CPU-only 实测可用）。
+
 ### 3.3 AI playtest 管线（建议下一个 exp）
 
 ```
@@ -88,11 +95,15 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 ```
 全部件已就位（headless Godot、godot-ai 截图、ffmpeg 截帧），只差一个 exp 分支组装。
 
+> 2026-12-01 更新：学术侧四条路线补齐参考实现——①EPGA 去先验化像素自学（条目 19）；②ADEPT「程序化专家读内部状态当裁判」：自研 Godot 内部状态完全可读，可零数据成本合成验证轨迹+逐步判分，绕开无人工示范死结，GDScript 暴露内部状态符合薄封装边界（条目 23）；③PlaySmith 编译摊销：游戏知识编译成代码、评估零 token、单步 4.526s→0.293s，同一游戏反复回归测试时成本结构占优（条目 20）；④PlayCompass「anchor + evolving rubric」双层评分表管下一轮改什么，与 GameAtlas 可执行判据互补（条目 24/21）。
+
 ### 3.4 代码阶段工作流（专项代理 + 契约下发）
 
 - 任务下发用**契约模板**：目标文件白名单、验收命令（`gdlint` + `godot --headless --script tests/xxx.gd`）、禁止触碰清单。
 - 实现按角色召唤专项代理（architect 出方案 → game-dev 实现 → code-reviewer 过一遍 → performance-profiler 只在有性能症状时介入）。
 - 编辑器内操作（场景搭建、tilemap、动画）走 godot-ai MCP；**注意需先确认其与 Godot 编辑器的连接机制**，headless CI 内不可用（MCP 是本地调试通道，正式产出走 CI——团队规约 §0.4）。
+
+> 2026-12-01 更新：MCP 工具面出现三种标准解并存的格局，选型前需对照实测：①外挂按需分组激活——godot-mcp-extended 213 工具、常驻小面 + `tools/list_changed` 动态披露（条目 6）；②编辑器内嵌 + 权限分级——Orca Plan(只读)/Work(Apply-Reject)/Auto(显式授权) + `res://` 沙箱，与「人审 diff」红线同构（条目 14）；③压缩到两工具面 + 内嵌脚本运行时——godot-code-mode（11-28 雷达条目）。三者与 §1.2 已有 godot-ai MCP 的取舍需小样验证后再定。
 
 ## 4. 改进建议清单（可执行，按优先级）
 
@@ -106,6 +117,10 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 | 6 | 音频生成工具雷达专题（sfx/music 生成，CPU-only 可用性评估） | 低 | ★★ |
 | 7 | AI 披露合规检查清单进规约发行阶段（Steam/Itch 政策持续追踪） | 低 | ★★ |
 | 8 | 侦察代理产出中若发现值得安装的新 CLI 工具，先评估内存/热约束再装（预授权已给） | 视工具 | ★ |
+| 9 | 像素清洗 CI 门小样：aseprite-reduce-colors + spritedash + pixel-artist-skill 三件装（§3.2 更新） | 低 | ★★★ |
+| 10 | Tiled Automapping 小样：Blueprint+rules.tmx 双层制，本机 1.11.0 在位（条目 27） | 低 | ★★★ |
+| 11 | exp 工单：平台手感七件套做成 CharacterBody2D 可复用组件，参数全走 config（条目 26） | 中 | ★★ |
+| 12 | Godot 4.8 stable 落地后 2 周内在 exp 分支跑 CI 冒烟，结果回写 runbook 再评基线（条目 29） | 低 | ★★ |
 
 ## 5. 本文档的迭代机制
 

@@ -1,0 +1,160 @@
+# 源文归档｜Orca：Godot 编辑器原生的 AI 开发 agent
+
+- **原始 URL**：https://github.com/cold-atom/Orca
+- **抓取日期**：2026-12-01
+- **类型**：GitHub 仓库（Godot 编辑器插件 / agent）
+- **关联条目**：条目 14（daily/details/2026-12-01-open-toolchain.md）
+- **存档目的**：防源页失效（link rot），保留可复用细节
+- **归档方式**：GitHub API 抓取 raw README 全文原样入档
+
+## 借鉴要点
+1. 编辑器内双模式权限分级：Plan 只读；Work 默认逐项 Apply/Reject 评审，Auto 仅覆盖显式授权的有界脚本改动，场景与配置改动一律保留评审——比外挂 MCP 更细的写权限模型。
+2. 本地模型（Ollama/LM Studio）从 Chat 模式起步，须过「Test & Enable Agent tools」有界兼容性检查才开 Agent 工具，且声明检查不保证真实任务可靠——对本地小模型能力诚实的门控设计。
+3. res:// 沙箱 + 符号链接与自身插件目录保护 + 未保存脚本/场景不被磁盘提案覆盖 + 历史本地明文 JSON 存储——编辑器内 agent 的安全细节清单，可对照我们的 MCP 安全规约。
+
+## 原文全文存档
+
+> 版权归原方所有，仅供团队内部研究使用。以下为 GitHub API 抓取的 README 原样（https://github.com/cold-atom/Orca，抓取 2026-12-01）。
+
+<div align="center">
+
+<img src="docs/assets/brand/orca.png" alt="Orca logo" width="132">
+
+# Orca
+
+**The open-source AI development agent that feels at home in Godot.**
+
+Inspect your project, understand editor context, propose Godot-aware changes, and run focused development workflows without giving up control of your files.
+
+<p>
+  <a href="https://github.com/cold-atom/Orca/releases/latest"><img src="https://img.shields.io/github/v/release/cold-atom/Orca?style=for-the-badge&label=Latest&color=111111&labelColor=000000" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Open%20Source-MIT-111111?style=for-the-badge&labelColor=000000" alt="Open source under the MIT License"></a>
+  <img src="https://img.shields.io/badge/Godot-4.7.2-111111?style=for-the-badge&labelColor=000000" alt="Godot 4.7.2">
+</p>
+
+<a href="https://github.com/cold-atom/Orca/releases"><b>Download</b></a> &nbsp;|&nbsp;
+<a href="#install">Install</a> &nbsp;|&nbsp;
+<a href="#why-orca">Why Orca</a> &nbsp;|&nbsp;
+<a href="#local-models">Local Models</a> &nbsp;|&nbsp;
+<a href="#demo">Demo</a> &nbsp;|&nbsp;
+<a href="CONTRIBUTING.md">Contribute</a>
+
+</div>
+
+<p align="center">
+  <a href="docs/assets/videos/plan-work-mode.mp4">
+    <img src="docs/assets/videos/plan-work-mode.gif" alt="Orca Plan-to-Work workflow demo" width="100%">
+  </a>
+</p>
+
+<p align="center"><em>Move from read-only planning to reviewed implementation without losing control of the workflow. Click the animation to open the full-resolution video.</em></p>
+
+Orca is an MIT-licensed AI agent built directly into the Godot editor. It combines project exploration, editor awareness, Godot-specific tools, reviewed changes, and bounded runtime workflows in one native editor dock.
+
+Connect an **Orca Cloud account**, bring your own provider API key, or use a local model through **Ollama**, **LM Studio**, or another OpenAI-compatible server. Orca keeps the workflow visible: it shows what it is inspecting, validates supported edits, and applies changes under your chosen edit permissions.
+
+> Orca is not a general chatbot placed beside Godot. It is a Godot development tool designed around scenes, scripts, resources, project settings, editor state, and safe project changes.
+
+## Why Orca?
+
+### Designed for Godot
+
+Orca runs as a Godot `EditorPlugin` inside the editor. It can inspect the active scene, selected nodes, scripts, project settings, resources, dependencies, and diagnostics, then open relevant files and Godot Help topics where you work.
+
+### A controlled development workflow
+
+- **Plan mode** is read-only. **Work mode** defaults to reviewed changes with Apply and Reject decisions.
+- Proposals are validated and checked for stale or unsaved files before application. Applied changes can be reverted when the current project state still matches.
+- For Godot project edits, optional Auto apply covers only explicitly authorized, bounded script changes. Scene and configuration changes retain review.
+- Run a saved scene in a bounded Orca-owned process and inspect captured diagnostics without handing Orca arbitrary commands or process IDs.
+
+### Use the providers that suit your workflow
+
+Connect Orca Cloud, a hosted provider, or a compatible local model server. See [supported providers](#supported-providers) and the [provider setup guide](addons/orca/README.md).
+
+### More Godot workflows
+
+- Attach screenshots and reference images, or include explicit GDScript references with a prompt.
+- Inspect scene structure, animation data, APIs, project settings, and resource dependencies.
+- Create and review Blender assets through the optional [Blender Asset Studio](docs/BLENDER.md).
+- Browse prior project conversations and maintain a checklist for multi-step work.
+
+## Demo
+
+[![Watch the Orca demo on YouTube](https://img.youtube.com/vi/bgKvO-VXM1Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=bgKvO-VXM1Y&t=2s)
+
+Watch Orca explore a Godot project, propose changes, and help validate the result.
+
+## Install
+
+1. Download the latest Orca archive from [GitHub Releases](https://github.com/cold-atom/Orca/releases/latest).
+2. Extract its `addons/orca/` directory into your Godot project's `addons/` directory.
+3. Open the project in **Godot 4.7.2** and enable **Orca** in **Project > Project Settings > Plugins**.
+4. Open the Orca dock, connect an Orca Cloud account or configure a provider, then send a prompt.
+
+For provider setup and detailed workflows, see the [add-on guide](addons/orca/README.md).
+
+## Supported Providers
+
+- Orca Cloud (managed account access)
+- OpenAI
+- Google Gemini
+- xAI
+- DeepSeek
+- Qwen / Alibaba Cloud Model Studio
+- Anthropic / Claude native Messages API
+- OpenRouter
+- Microsoft Foundry / Azure
+- Ollama
+- LM Studio
+- Local OpenAI-compatible servers
+- Custom OpenAI-compatible endpoints
+
+Provider capabilities, including image input and Agent tools, vary by profile. See the [provider setup guide](addons/orca/README.md) for configuration and compatibility details.
+
+## Local Models
+
+Orca can connect to local models served by **Ollama**, **LM Studio**, or another OpenAI-compatible server. Start the server, select the matching profile in Orca's Provider settings, then discover or enter a model ID. No API key is needed when your local server does not require one.
+
+| Profile | Conventional endpoint | Model discovery | API key |
+| --- | --- | --- | --- |
+| Ollama | `http://127.0.0.1:11434/v1` | Native Ollama tags | Optional |
+| LM Studio | `http://127.0.0.1:1234/v1` | Native LM Studio models | Optional |
+| Local OpenAI-compatible | Your local `/v1` base URL | Compatible model list | Optional |
+
+Local and editable profiles begin in Chat mode. To enable Agent tools, run **Test & Enable Agent tools** for the exact provider, endpoint, and model configuration. This bounded compatibility check does not guarantee that a model will use tools reliably on real tasks. See [local provider setup](addons/orca/README.md#providers-and-data).
+
+## How Safety Works
+
+- Plan mode does not expose project mutation or game-process operations.
+- Work mode starts with reviewed changes. Every change still passes runtime permission, path, conflict, and validation checks.
+- Project access is confined to `res://`; symbolic links and Orca's own add-on directory are protected.
+- Known unsaved scripts and scenes are not overwritten by disk proposals.
+- Tool calls, searches, reads, network waits, and Orca-owned game processes are bounded.
+
+Orca complements source control, code review, backups, and project testing; it does not replace them. See the full [security model](SECURITY.md).
+
+## Data And Privacy
+
+Prompts, attached images, relevant editor context, and project content returned by Orca's tools may be sent to the selected provider. Project conversation history, including submitted images and script references, is stored locally as plaintext JSON. BYOK keys are saved in Godot Editor Settings; Orca Cloud refresh credentials use the OS credential vault, while access tokens stay in memory. Review [Security](SECURITY.md) for storage and endpoint details.
+
+## Documentation
+
+- [Provider setup and add-on guide](addons/orca/README.md)
+- [Blender workflows](docs/BLENDER.md) · [Extensions](docs/EXTENSIONS.md)
+- [Localization](docs/LOCALIZATION.md) · [Updates and releases](docs/UPDATES.md)
+- [Changelog](CHANGELOG.md)
+- [Security and privacy](SECURITY.md)
+- [Development and architecture](DEVELOPMENT.md) · [Test guide](tests/README.md)
+
+## Compatibility And Scope
+
+Orca currently targets **Godot 4.7.2**. Provider support and model quality vary; synthetic compatibility checks confirm a narrow protocol exchange, not general task quality. Runtime verification is bounded and cannot prove visual or gameplay correctness.
+
+## Contributing
+
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), report bugs or request features through [GitHub Issues](https://github.com/cold-atom/Orca/issues/new/choose), and use [Discussions](https://github.com/cold-atom/Orca/discussions) for questions and early ideas.
+
+## License
+
+Orca is open-source software released under the [MIT License](LICENSE).
