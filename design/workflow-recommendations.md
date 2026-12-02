@@ -61,6 +61,11 @@
 > - 「多 agent 工作室」轻量版判定不变，但出现可直接对照的组织模板：49-agent 工作室 CLAUDE.md↔AGENTS.md 移植层（条目 2）。
 > - 政策面新增观察点：Steam 社区「Games Without AI」无 AI 认证游戏节（11-25~12-06），AI 披露 vs 社区认证呈双轨，对转化率的影响值得跟踪（条目 18）。
 
+> 2026-12-02 更新（12-02 雷达五路回报，daily/2026-12-02.md）：
+> - 「音频生成管线 ❌ 缺口」再松动，出现三条 CPU 路线：SDFX 在 DAW 内嵌 MCP 让 agent 操作真实音频工程（条目 8）；chomp 补 SFX 清洗 + 响度归一后处理段（条目 35）；NES chiptune 文本到音乐再证符号路线（条目 22）。
+> - 「AI playtest 🟡 可组装」获四个参考实现与一个共识：game-qa-agent（oracle + 埋 bug 验证）、SpireStage（测试卫生学）、dsh-turing-complete（文件桥接管真游戏）、LiveCraft（工具接口胜纯视觉 1.7-2.7×）——「状态通道优先」四流派会师（条目 3/44/49/24）。
+> - 「多 agent 工作室」出现两种冲突解对照模板：GameSwarm 文件所有权切片（2.3-2.8×）vs godot-kanban-console 写权限单角色 + 冲突锁 30 分钟自动释放（条目 6/9）。
+
 ## 3. 推荐工作流（按优先级）
 
 ### 3.1 情报→实验闭环（最高优先，已具备全部件）
@@ -87,6 +92,7 @@
 
 > 2026-11-28 更新：像素生成双路线合流信号——「约束索引网格」（Celgrid：LLM 输出索引直接画像素，零混色零糊边，条目 1）与「本地扩散+逐像素量化」（Dotsmith：Rust+CUDA 本地引擎，无账号无上传，条目 2）同向收敛到「锁定调色板」，与第 1 段风格契约互证；blender-modeler 把 3D 建模变成 Measure→Build→Score→Review→Rig→Verify 量化评分闭环（条目 3）；PreferenceScene 用多轮反馈逐属性建模隐藏偏好（条目 6）。
 > 2026-12-01 更新：第 3 段「本地标准化」出现专用工具链候选——aseprite-reduce-colors（OKLab k-means++ 确定性调色板缩减，201→24 色实测不糊轮廓）→ spritedash-mcp（图集缺陷校验 exit 0/1/2 直进 CI 门 + 导 Godot 4 frames.tres）→ pixel-artist-skill 的 29 万参 CNN 批评家（6 类像素缺陷机检）。三件全 CPU，与第 4 段 CI 批处理直接衔接（条目 9/12/4）。另：godotwright-gameoptimizer 的 audit→fix(dry_run)→bench→compare→keep/undo 闭环 + SARIF 性能预算门与 settle_gate 思路同构，预算 JSON 结构可直接抄（条目 11，llvmpipe CPU-only 实测可用）。
+> 2026-12-02 更新：工具面继续增密——atlas-palette-swapper-mcp-lite（单文件 MCP：inspect→swap→scale→export 调色板闭环，每步回传放大预览供模型自检，sha256 pin 部署样板，条目 47）；mob-ase-pipeline（逐动画 spritesheet → 带标签 .ase → SpriteFrames .tres，逐 tag 像素级 verify 可进 CI 门，条目 48）；PAPify 推理期约束直接产合规像素纹理（exp 小样 vs 事后像素化，条目 29）；xprite-phase 相场 bake 85-100ms/帧（条目 36）；ai-pixel-art-skill「检查门不过线不落盘 + --publish 人工批准」写盘纪律（条目 12）。
 
 ### 3.3 AI playtest 管线（建议下一个 exp）
 
@@ -100,6 +106,7 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 
 > 2026-11-28 更新：接入路线优先级确立——**玩家 API > 状态注入 > 截屏 GUI**（GPT 经 Unciv 玩家 API 打赢内置 AI，弃 GUI/截屏省 token；Godot 等价实现=GDScript/RPC 状态接口，条目 20）；AI-Game-Playtester（人格化玩家+逐决策证据+预算原子预留）列 dry-run 小样候选（条目 12）；完成度分级 E0~E4 与 GridProbe「感知/规划/执行」分层选型进规约候选（条目 13/16）；AI 生成文本批量质检走行为指纹统计，人工抽读只做兜底（条目 22）；fnv-mcp 给运行中游戏接 138 工具的 agent 操控层值得观测（条目 11）。
 > 2026-12-01 更新：学术侧四条路线补齐参考实现——①EPGA 去先验化像素自学（条目 19）；②ADEPT「程序化专家读内部状态当裁判」：自研 Godot 内部状态完全可读，可零数据成本合成验证轨迹+逐步判分，绕开无人工示范死结，GDScript 暴露内部状态符合薄封装边界（条目 23）；③PlaySmith 编译摊销：游戏知识编译成代码、评估零 token、单步 4.526s→0.293s，同一游戏反复回归测试时成本结构占优（条目 20）；④PlayCompass「anchor + evolving rubric」双层评分表管下一轮改什么，与 GameAtlas 可执行判据互补（条目 24/21）。
+> 2026-12-02 更新：本管线参考实现群成型且方法论收敛——①「状态通道优先」获四路独立证据（game-qa-agent / SpireStage / dsh / LiveCraft，工具接口比纯截屏快 1.7-2.7×，条目 3/44/49/24）；②测试卫生学三件套：每轮全新安装 + 独立存档 + 退出清理（条目 44）；③判读器可信度用「埋 bug 验证法」自证（17 bug 报 FAIL: 14 verified，条目 3）；④「不过线不落盘」门禁模式进规约候选（justanimate 0.6 / ai-pixel-art rc 2 / mob-ase fail-never-PASS，条目 2/12/48）。
 
 ### 3.4 代码阶段工作流（专项代理 + 契约下发）
 
@@ -109,6 +116,7 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 
 > 2026-11-28 更新：编辑器代理入口分化——Godot 走 MCP（godot-code-mode 两工具面 search+execute，条目 7），Unity 走 ACP 协议（unity-acp，条目 8）与商业闭源 CLI（@baizor/gamedev，默认禁用待安全评审，条目 9）两条路线；游戏内置 LLM 调用应走网关收口（llm-router：密钥不上客户端、逐调用记账、预算熔断，条目 10）；「开发期 AI、运行期确定性」范式获学术佐证 Coding4Games（成品冻结后测试零 LLM，与 exp_pipeline/settle_gate 同构，条目 18）。
 > 2026-12-01 更新：MCP 工具面出现三种标准解并存的格局，选型前需对照实测：①外挂按需分组激活——godot-mcp-extended 213 工具、常驻小面 + `tools/list_changed` 动态披露（条目 6）；②编辑器内嵌 + 权限分级——Orca Plan(只读)/Work(Apply-Reject)/Auto(显式授权) + `res://` 沙箱，与「人审 diff」红线同构（条目 14）；③压缩到两工具面 + 内嵌脚本运行时——godot-code-mode（11-28 雷达条目）。三者与 §1.2 已有 godot-ai MCP 的取舍需小样验证后再定。
+> 2026-12-02 更新：多 agent 冲突第二种标准解进场——godot-kanban-console 写权限单角色 + 冲突锁 30 分钟自动释放，与 GameSwarm 文件所有权切片构成对照选型（条目 9/6）；GameSwarm Fail-Closed 双门禁（PR 合入 + 每轮人工放行）与「人审 diff」红线同向（条目 6）。
 
 ## 4. 改进建议清单（可执行，按优先级）
 
@@ -126,9 +134,11 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 | 10 | Tiled Automapping 小样：Blueprint+rules.tmx 双层制，本机 1.11.0 在位（条目 27） | 低 | ★★★ |
 | 11 | exp 工单：平台手感七件套做成 CharacterBody2D 可复用组件，参数全走 config（条目 26） | 中 | ★★ |
 | 12 | Godot 4.8 stable 落地后 2 周内在 exp 分支跑 CI 冒烟，结果回写 runbook 再评基线（条目 29） | 低 | ★★ |
+| 13 | 多 agent 对照小样：GameSwarm 文件所有权切片 vs godot-kanban-console 冲突锁（Godot 4 路径，条目 6/9） | 中 | ★★ |
 
 ## 5. 本文档的迭代机制
 
 - 每日雷达若发现**改变现状判断**的动态（新工具、政策变化、关键仓库大版本），在对应小节追加一行「> 2026-MM-DD 更新：…」，不重写全文。
 - 每周 `review/` 沉淀时把已验证的建议从「建议」移入规约正文。
 - 规约正文见 [dev-standards-draft.md](dev-standards-draft.md)。
+- 2026-12-02 补充：工具实操类发现（mob-ase 的 AsepriteWizard `_` 前缀坑、asedot 路径探测、atlas 调用速查）属 game-team-research-pipeline 的 runbook 回写项，走该仓库 PR 流程；本仓库只记候选，不直接改 runbook。
