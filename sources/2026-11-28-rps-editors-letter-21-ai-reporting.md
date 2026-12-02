@@ -3,7 +3,7 @@
 - **抓取日期**：2026-11-28（原文发布 2026-11-25 14:41 UTC，2026-11-26 16:38 UTC 大幅改写更新）
 - **类型**：官方博客/编辑部公开信
 - **作者/发布方**：James Archer（Deputy Editor，含 Julian Benson 撰写后被改写的章节）；Rock Paper Shotgun
-- **关联条目**：daily/2026-11-28.md 条目（编号由主会话编排）
+- **关联条目**：daily/2026-11-28.md 条目 35（35a 编辑部信）；详尽版 daily/details/2026-11-28-industry-policy.md
 - **存档目的**：原文全文存档，防源页失效（link rot）
 
 ## 借鉴要点

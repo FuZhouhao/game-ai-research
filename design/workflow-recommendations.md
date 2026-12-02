@@ -73,6 +73,8 @@
 ```
 改动成本≈0，只差执行纪律。**建议把「每日筛 1~3 条建 research-brief」写进每日雷达流程。**
 
+> 2026-11-28 更新（C 路学术回报，daily/2026-11-28.md）：内容生成类实验须自带「agent 试玩→可玩性评分→再生成」回路——Play2Evolve 首次跑通完整闭环（GameCraft-Bench 60.05 vs 基线 50.81/52.46；人工评分 3.67 vs 2.38/2.43），评分 agent 与生成 agent 分离以防自我偏好；三阶段划分（初始化→精修→进化）可直接当 exp 分支阶段模板（条目 19）。
+
 ### 3.2 美术资产管线（CPU-only 约束下的现实路径）
 
 本地扩散模型不可行（无 GPU），推荐**「锁定风格 → 云端小批生成 → 本地标准化 → CI 批处理 → 入库」**五段：
@@ -83,6 +85,7 @@
 4. **CI 批处理**：Gitea Actions 跑图集打包（free-tex-packer-cli）+ 资产审计，产物进 MinIO。
 5. **溯源入库**：每批记录 prompt/工具/模型/日期，存 MinIO `exp-source`（实验期）→ 沉淀时迁 `source-blend`/`source-aseprite`；**生成素材版权状态必须记录**（训练数据来源不明的不进正式资产）。
 
+> 2026-11-28 更新：像素生成双路线合流信号——「约束索引网格」（Celgrid：LLM 输出索引直接画像素，零混色零糊边，条目 1）与「本地扩散+逐像素量化」（Dotsmith：Rust+CUDA 本地引擎，无账号无上传，条目 2）同向收敛到「锁定调色板」，与第 1 段风格契约互证；blender-modeler 把 3D 建模变成 Measure→Build→Score→Review→Rig→Verify 量化评分闭环（条目 3）；PreferenceScene 用多轮反馈逐属性建模隐藏偏好（条目 6）。
 > 2026-12-01 更新：第 3 段「本地标准化」出现专用工具链候选——aseprite-reduce-colors（OKLab k-means++ 确定性调色板缩减，201→24 色实测不糊轮廓）→ spritedash-mcp（图集缺陷校验 exit 0/1/2 直进 CI 门 + 导 Godot 4 frames.tres）→ pixel-artist-skill 的 29 万参 CNN 批评家（6 类像素缺陷机检）。三件全 CPU，与第 4 段 CI 批处理直接衔接（条目 9/12/4）。另：godotwright-gameoptimizer 的 audit→fix(dry_run)→bench→compare→keep/undo 闭环 + SARIF 性能预算门与 settle_gate 思路同构，预算 JSON 结构可直接抄（条目 11，llvmpipe CPU-only 实测可用）。
 
 ### 3.3 AI playtest 管线（建议下一个 exp）
@@ -95,6 +98,7 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 ```
 全部件已就位（headless Godot、godot-ai 截图、ffmpeg 截帧），只差一个 exp 分支组装。
 
+> 2026-11-28 更新：接入路线优先级确立——**玩家 API > 状态注入 > 截屏 GUI**（GPT 经 Unciv 玩家 API 打赢内置 AI，弃 GUI/截屏省 token；Godot 等价实现=GDScript/RPC 状态接口，条目 20）；AI-Game-Playtester（人格化玩家+逐决策证据+预算原子预留）列 dry-run 小样候选（条目 12）；完成度分级 E0~E4 与 GridProbe「感知/规划/执行」分层选型进规约候选（条目 13/16）；AI 生成文本批量质检走行为指纹统计，人工抽读只做兜底（条目 22）；fnv-mcp 给运行中游戏接 138 工具的 agent 操控层值得观测（条目 11）。
 > 2026-12-01 更新：学术侧四条路线补齐参考实现——①EPGA 去先验化像素自学（条目 19）；②ADEPT「程序化专家读内部状态当裁判」：自研 Godot 内部状态完全可读，可零数据成本合成验证轨迹+逐步判分，绕开无人工示范死结，GDScript 暴露内部状态符合薄封装边界（条目 23）；③PlaySmith 编译摊销：游戏知识编译成代码、评估零 token、单步 4.526s→0.293s，同一游戏反复回归测试时成本结构占优（条目 20）；④PlayCompass「anchor + evolving rubric」双层评分表管下一轮改什么，与 GameAtlas 可执行判据互补（条目 24/21）。
 
 ### 3.4 代码阶段工作流（专项代理 + 契约下发）
@@ -103,6 +107,7 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 - 实现按角色召唤专项代理（architect 出方案 → game-dev 实现 → code-reviewer 过一遍 → performance-profiler 只在有性能症状时介入）。
 - 编辑器内操作（场景搭建、tilemap、动画）走 godot-ai MCP；**注意需先确认其与 Godot 编辑器的连接机制**，headless CI 内不可用（MCP 是本地调试通道，正式产出走 CI——团队规约 §0.4）。
 
+> 2026-11-28 更新：编辑器代理入口分化——Godot 走 MCP（godot-code-mode 两工具面 search+execute，条目 7），Unity 走 ACP 协议（unity-acp，条目 8）与商业闭源 CLI（@baizor/gamedev，默认禁用待安全评审，条目 9）两条路线；游戏内置 LLM 调用应走网关收口（llm-router：密钥不上客户端、逐调用记账、预算熔断，条目 10）；「开发期 AI、运行期确定性」范式获学术佐证 Coding4Games（成品冻结后测试零 LLM，与 exp_pipeline/settle_gate 同构，条目 18）。
 > 2026-12-01 更新：MCP 工具面出现三种标准解并存的格局，选型前需对照实测：①外挂按需分组激活——godot-mcp-extended 213 工具、常驻小面 + `tools/list_changed` 动态披露（条目 6）；②编辑器内嵌 + 权限分级——Orca Plan(只读)/Work(Apply-Reject)/Auto(显式授权) + `res://` 沙箱，与「人审 diff」红线同构（条目 14）；③压缩到两工具面 + 内嵌脚本运行时——godot-code-mode（11-28 雷达条目）。三者与 §1.2 已有 godot-ai MCP 的取舍需小样验证后再定。
 
 ## 4. 改进建议清单（可执行，按优先级）

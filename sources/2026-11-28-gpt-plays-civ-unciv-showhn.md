@@ -4,7 +4,7 @@
 - **抓取日期**：2026-11-28（HN 帖发布 2026-11-27T16:32:19Z）
 - **类型**：Show HN 项目发布帖 + 项目主页（AI×游戏实机演示）
 - **作者**：HN 用户 Routine8502（replay 页署名 Varchas Gopalaswamy 方向；harness 仓库 unciv-ai）
-- **关联条目**：daily/2026-11-28.md（条目编号由主会话编排）
+- **关联条目**：daily/2026-11-28.md 条目 20；详尽版 daily/details/2026-11-28-agent-gameplay-arxiv.md
 - **存档目的**：原文全文存档，防源页失效（link rot）
 
 ## 借鉴要点

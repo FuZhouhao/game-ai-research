@@ -4,7 +4,7 @@
 - **抓取日期**：2026-11-28（论文 v1 提交 2026-11-24）
 - **类型**：学术论文摘要页（cs.AI，经 arXiv export API 抓取）
 - **作者**：Wenyou Yi, Lantian Zhang, Guanlin Chen, Xingqiu Xu, Haiyang Sun, Minrui Huang, Tianle Liang, Hao Chen, Haorui Xu, Zhou Zhao
-- **关联条目**：daily/2026-11-28.md（条目编号由主会话编排）
+- **关联条目**：daily/2026-11-28.md 条目 15；详尽版 daily/details/2026-11-28-testing-evidence-arxiv.md
 - **存档目的**：原文全文存档，防源页失效（link rot）
 
 ## 借鉴要点

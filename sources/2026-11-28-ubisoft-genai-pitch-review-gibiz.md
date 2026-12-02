@@ -3,7 +3,7 @@
 - **抓取日期**：2026-11-28（原文发布 2026-11-25 20:19 UTC，2026-11-26 14:14 UTC 更新育碧回应）
 - **类型**：新闻报道
 - **作者/发布方**：Vikki Blake（Contributor），Sophie McEvoy（补充报道）；GamesIndustry.biz
-- **关联条目**：daily/2026-11-28.md 条目（编号由主会话编排）
+- **关联条目**：daily/2026-11-28.md 条目 27（27a GI.biz 主报）；详尽版 daily/details/2026-11-28-industry-policy.md
 - **存档目的**：原文全文存档，防源页失效（link rot）
 
 ## 借鉴要点
