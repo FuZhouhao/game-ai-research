@@ -66,6 +66,14 @@
 > - 「AI playtest 🟡 可组装」获四个参考实现与一个共识：game-qa-agent（oracle + 埋 bug 验证）、SpireStage（测试卫生学）、dsh-turing-complete（文件桥接管真游戏）、LiveCraft（工具接口胜纯视觉 1.7-2.7×）——「状态通道优先」四流派会师（条目 3/44/49/24）。
 > - 「多 agent 工作室」出现两种冲突解对照模板：GameSwarm 文件所有权切片（2.3-2.8×）vs godot-kanban-console 写权限单角色 + 冲突锁 30 分钟自动释放（条目 6/9）。
 
+> 2026-12-03 更新（12-03 雷达五路回报，daily/2026-12-03.md）：
+> - MCP/agent 选型口径新增 **$/success**：mcp-bench（已存档未收录）反直觉结论——无 MCP 对照臂最快最省（$0.157/success），自建 MCP 臂 ≈1.7×（$0.262）；先问「要不要服务器」再问「用哪个 MCP」；其基准三重校准（隐藏评分器 + 任务重放 + 专有平台基准）可作自建评测的方法论模板。
+> - 「音频生成管线 ❌ 缺口」出现第四条 CPU 路线 salt（条目 42）：.slt 符号谱进 Git、渲染 WAV 进 MinIO，薄 MCP 正面样本；缺口判定维持不变（音频基建为零），候选已四件（music-skill/SDFX/chomp/salt）。
+> - gdharness 工具契约红线（已存档未收录）：写入类工具返回引擎**事后真实状态**，绝不回显请求参数——「已发送」≠「已生效」。
+> - godot-ai-skill 文档防腐 CI（已存档未收录）：文档引用失效即 CI 红，防 agent 面文档腐化。
+> - godot-starter-gda 检索基准线（已存档未收录）：hit@5=0.88 / MRR=0.74，文档检索类小样的对照参考线。
+> - 侦察口径三项经验：gameschart 域名过期（ERRP 页）死链弃录不臆测；GitHub Trending 连续无游戏项目→降频周查；arXiv cs.SD 34 条无游戏直接相关论文→音频类雷达降周频专题化。
+
 ## 3. 推荐工作流（按优先级）
 
 ### 3.1 情报→实验闭环（最高优先，已具备全部件）
@@ -94,6 +102,15 @@
 > 2026-12-01 更新：第 3 段「本地标准化」出现专用工具链候选——aseprite-reduce-colors（OKLab k-means++ 确定性调色板缩减，201→24 色实测不糊轮廓）→ spritedash-mcp（图集缺陷校验 exit 0/1/2 直进 CI 门 + 导 Godot 4 frames.tres）→ pixel-artist-skill 的 29 万参 CNN 批评家（6 类像素缺陷机检）。三件全 CPU，与第 4 段 CI 批处理直接衔接（条目 9/12/4）。另：godotwright-gameoptimizer 的 audit→fix(dry_run)→bench→compare→keep/undo 闭环 + SARIF 性能预算门与 settle_gate 思路同构，预算 JSON 结构可直接抄（条目 11，llvmpipe CPU-only 实测可用）。
 > 2026-12-02 更新：工具面继续增密——atlas-palette-swapper-mcp-lite（单文件 MCP：inspect→swap→scale→export 调色板闭环，每步回传放大预览供模型自检，sha256 pin 部署样板，条目 47）；mob-ase-pipeline（逐动画 spritesheet → 带标签 .ase → SpriteFrames .tres，逐 tag 像素级 verify 可进 CI 门，条目 48）；PAPify 推理期约束直接产合规像素纹理（exp 小样 vs 事后像素化，条目 29）；xprite-phase 相场 bake 85-100ms/帧（条目 36）；ai-pixel-art-skill「检查门不过线不落盘 + --publish 人工批准」写盘纪律（条目 12）。
 
+> 2026-12-03 更新（12-03 雷达五路回报，daily/2026-12-03.md）：
+> - 美术试装候选新增三件（全 CPU）：pixelkit（条目 23，零依赖 TS 图像转像素画，OKLab 调色板优先投票）；sigil-loom（条目 24，6 种 seedable 2D 法术特效，导 Godot 4/Aseprite/PNG 序列——GitHub 0★，先小样再评）；spritecast（条目 38，★，可作 exp 对照实验）。
+> - 像素渲染纪律两条：①Nearest 过滤 + 禁抖动清单（imersa 抖动指南，已存档未收录）；②COLOR 双乘坑 + Godot 4.4 着色器预编译 320ms→30ms（ziva 实战指南，已存档未收录）——预编译可入 settle_gate 构建步骤。
+> - cg-wfc mission graph×WFC 混合 PCG（已存档未收录）：关卡生成版「风格契约」参照。
+> - blender-3d-assets-skill 的 K.report() 结构化自检报告（已存档未收录）：可挂 CI 资产审计。
+> - tilemaplayer Blob47Bitmask 数据契约（已存档未收录）：47-tile autotile 位掩码可作 Tiled/Godot 地形数据契约参照。
+> - 归档纪律内化样本：条目 3 pivot 台账仓库的「正典归档唯一 + 重复档移 deprecated/」处理（sources/2026-12-03-sprite-anchor-relay-aseprite-godot-pivot.md）。
+> - forma（条目 1，GPL）纯 Rust 无头 3D 建模引擎：借「无头建模基准方法论」不引依赖，GPL 进程边界先小样验证；obscura（已存档未收录）headless Godot 渲染需 GPU + Godot 4.8，仅架构参考。
+
 ### 3.3 AI playtest 管线（建议下一个 exp）
 
 ```
@@ -108,6 +125,12 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 > 2026-12-01 更新：学术侧四条路线补齐参考实现——①EPGA 去先验化像素自学（条目 19）；②ADEPT「程序化专家读内部状态当裁判」：自研 Godot 内部状态完全可读，可零数据成本合成验证轨迹+逐步判分，绕开无人工示范死结，GDScript 暴露内部状态符合薄封装边界（条目 23）；③PlaySmith 编译摊销：游戏知识编译成代码、评估零 token、单步 4.526s→0.293s，同一游戏反复回归测试时成本结构占优（条目 20）；④PlayCompass「anchor + evolving rubric」双层评分表管下一轮改什么，与 GameAtlas 可执行判据互补（条目 24/21）。
 > 2026-12-02 更新：本管线参考实现群成型且方法论收敛——①「状态通道优先」获四路独立证据（game-qa-agent / SpireStage / dsh / LiveCraft，工具接口比纯截屏快 1.7-2.7×，条目 3/44/49/24）；②测试卫生学三件套：每轮全新安装 + 独立存档 + 退出清理（条目 44）；③判读器可信度用「埋 bug 验证法」自证（17 bug 报 FAIL: 14 verified，条目 3）；④「不过线不落盘」门禁模式进规约候选（justanimate 0.6 / ai-pixel-art rc 2 / mob-ase fail-never-PASS，条目 2/12/48）。
 
+> 2026-12-03 更新（12-03 雷达五路回报，daily/2026-12-03.md）：
+> - 判分器可信度第二证：xda 三 agent 同写一款 Metroidvania 横评用**自写 validate.js 当裁判**，agent 不自评（已存档未收录）——与埋 bug 验证法（12-02 条目 3）构成判分器可信度双证。
+> - 防呆熔断参数候选（game-agent-lab，已存档未收录）：MAX_CONSECUTIVE_ERRORS=3 / STUCK_THRESHOLD=3，可写入 AI playtest CI 脚本规范。
+> - makefun 三件验收门禁（已存档未收录）：transcript 全程溯源 / 双执行复验 / sha256 commitment。
+> - easel rollback + Hearing queue 反模式（已存档未收录）：增量回滚队列堆积的教训记录，备查不立项。
+
 ### 3.4 代码阶段工作流（专项代理 + 契约下发）
 
 - 任务下发用**契约模板**：目标文件白名单、验收命令（`gdlint` + `godot --headless --script tests/xxx.gd`）、禁止触碰清单。
@@ -117,6 +140,12 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 > 2026-11-28 更新：编辑器代理入口分化——Godot 走 MCP（godot-code-mode 两工具面 search+execute，条目 7），Unity 走 ACP 协议（unity-acp，条目 8）与商业闭源 CLI（@baizor/gamedev，默认禁用待安全评审，条目 9）两条路线；游戏内置 LLM 调用应走网关收口（llm-router：密钥不上客户端、逐调用记账、预算熔断，条目 10）；「开发期 AI、运行期确定性」范式获学术佐证 Coding4Games（成品冻结后测试零 LLM，与 exp_pipeline/settle_gate 同构，条目 18）。
 > 2026-12-01 更新：MCP 工具面出现三种标准解并存的格局，选型前需对照实测：①外挂按需分组激活——godot-mcp-extended 213 工具、常驻小面 + `tools/list_changed` 动态披露（条目 6）；②编辑器内嵌 + 权限分级——Orca Plan(只读)/Work(Apply-Reject)/Auto(显式授权) + `res://` 沙箱，与「人审 diff」红线同构（条目 14）；③压缩到两工具面 + 内嵌脚本运行时——godot-code-mode（11-28 雷达条目）。三者与 §1.2 已有 godot-ai MCP 的取舍需小样验证后再定。
 > 2026-12-02 更新：多 agent 冲突第二种标准解进场——godot-kanban-console 写权限单角色 + 冲突锁 30 分钟自动释放，与 GameSwarm 文件所有权切片构成对照选型（条目 9/6）；GameSwarm Fail-Closed 双门禁（PR 合入 + 每轮人工放行）与「人审 diff」红线同向（条目 6）。
+
+> 2026-12-03 更新（12-03 雷达五路回报，daily/2026-12-03.md）：
+> - **同名辨析**：条目 35 hi-godot/godot-ai（文档/技能面）与 §1.2 已装 godot-ai MCP（~48 工具面）同名不同物；其 script_create 边界 = 参数化模板生成 .gd，不等于放行动态代码执行，与「只传参数」红线兼容。
+> - unity-cli-loop 的 execute-dynamic-code（条目 36）是黑名单条款活样本：选型见名即拒。
+> - GameMaker 采纳 Godot AI 贡献准则（条目 13）：上游 PR 前先查项目 AI 政策；对外发布物「人类制作 / AI 明确标注」二分。
+> - godot-ai-skill 文档防腐 CI（已存档未收录）：引用失效即 CI 红，agent 工具文档纳入防腐范围。
 
 ## 4. 改进建议清单（可执行，按优先级）
 
@@ -135,6 +164,10 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 | 11 | exp 工单：平台手感七件套做成 CharacterBody2D 可复用组件，参数全走 config（条目 26） | 中 | ★★ |
 | 12 | Godot 4.8 stable 落地后 2 周内在 exp 分支跑 CI 冒烟，结果回写 runbook 再评基线（条目 29） | 低 | ★★ |
 | 13 | 多 agent 对照小样：GameSwarm 文件所有权切片 vs godot-kanban-console 冲突锁（Godot 4 路径，条目 6/9） | 中 | ★★ |
+| 14 | MCP/agent 选型新增 $/success 口径：任何 MCP 立项先跑「无服务器对照臂」再对比（mcp-bench 方法论，12-03） | 低 | ★★ |
+| 15 | 美术三件试装：pixelkit + sigil-loom + spritecast（条目 23/24/38，全 CPU） | 中 | ★★ |
+| 16 | salt 音乐语言小样：.slt 符号谱进 Git、渲染 WAV 进 MinIO，验证 Godot loop 元数据（条目 42） | 低 | ★★ |
+| 17 | AI playtest 小样补两件：自写 validator 当裁判 + 防呆熔断参数（MAX_CONSECUTIVE_ERRORS/STUCK_THRESHOLD，12-03） | 低 | ★★★ |
 
 ## 5. 本文档的迭代机制
 
@@ -142,3 +175,4 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 - 每周 `review/` 沉淀时把已验证的建议从「建议」移入规约正文。
 - 规约正文见 [dev-standards-draft.md](dev-standards-draft.md)。
 - 2026-12-02 补充：工具实操类发现（mob-ase 的 AsepriteWizard `_` 前缀坑、asedot 路径探测、atlas 调用速查）属 game-team-research-pipeline 的 runbook 回写项，走该仓库 PR 流程；本仓库只记候选，不直接改 runbook。
+- 2026-12-03 补充：未收录候选项一律以「已存档未收录」标注引用（对应 sources/ 归档 + 速览检索覆盖清单，无条目号）；升级为条目级建议时回填 daily 条目号。

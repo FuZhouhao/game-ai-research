@@ -1,0 +1,138 @@
+# 源文归档｜SculptForge — 免费开源 3D 雕刻软件：内置 AI 笔刷/草图成模，全平台含 Android 早期版
+
+- **标题**：SculptForge
+- **原始 URL**：https://github.com/islandmed/SculptForge
+- **抓取日期**：2026-12-03
+- **类型**：GitHub 仓库（C++，GPL-3.0-or-later，826★）
+- **存档目的**：防源页失效（link rot），保留可复用细节
+- **归档方式**：GitHub API 抓取 raw README 全文原样入档
+
+## 借鉴要点
+1. AI 做成内置功能而非外挂：Brush Lab 用文字描述生成笔刷、草图/描述直接出可雕模型——雕刻软件的 AI 原生化样本。
+2. 0.15.3（12-02）：逐笔刷 auto-masking、Freeze Levels、Noise 窗口、OpenUSD 同步、Blender Multires 兼容。
+3. 管线出口齐全：LOD 链/blend shapes/Send to Unreal/Blender/OpenUSD/FBX/glTF；GPL-3.0-or-later，与 forma 同为「对齐 Blender 许可证」阵营。
+
+## 原文全文存档
+
+> 版权归原方所有，仅供团队内部研究使用。以下为 GitHub API 抓取的 README 原样（https://github.com/islandmed/SculptForge，抓取 2026-12-03）。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/banner-dark.png">
+    <img src="docs/images/readme/banner-light.png" width="800" alt="SculptForge: the free, open-source sculpting app for Linux, macOS and Windows">
+  </picture>
+</p>
+
+
+<p align="center">
+  <strong>New in 0.15.3:</strong> per-brush auto-masking, Freeze Levels, a Noise window, USD files that stay in step and Multires in Blender, plus many fixes asked for by the community (<a href="https://sculptforge.app/guide/sculpting.md#auto-masking">how it works</a>)
+</p>
+
+<p align="center">
+  <a href="https://github.com/islandmed/SculptForge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/islandmed/SculptForge/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/islandmed/SculptForge/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/islandmed/SculptForge?color=f28c3c"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20(early)-555">
+</p>
+
+**Sculpt with the brushes, symmetry and navigation you already know.** Free, open source, no subscription, no account.
+
+- **Fast and native:** starts instantly, works offline, on Linux, macOS and Windows, with an Android early test build, free for everyone.
+- **Free AI, built in:** describe a brush and Brush Lab builds it, or turn a sketch or a description into a sculptable model.
+- **Made for pipelines:** LOD chains, blend shapes, Send to Unreal, Blender, OpenUSD, FBX and glTF.
+
+<p align="center">
+  <b><a href="https://github.com/islandmed/SculptForge/releases/latest">Download</a></b> ·
+  <a href="https://sculptforge.app/guide/">Guide</a> ·
+  <a href="https://discord.gg/gWrYkEmQhH">Discord</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/readme/loop-vdm.gif" width="640" alt="Stamping vector displacement spikes onto a sphere in SculptForge">
+</p>
+
+## Install
+
+**[Download for Windows](https://github.com/islandmed/SculptForge/releases/latest/download/SculptForge-windows-x86_64-setup.exe)** ·
+**[Download for macOS](https://github.com/islandmed/SculptForge/releases/latest/download/SculptForge-macos.dmg)** ·
+**[Download for Linux](https://github.com/islandmed/SculptForge/releases/latest/download/SculptForge-linux-x86_64.AppImage)** (AppImage, x86_64)
+
+**[Download for Android](https://github.com/islandmed/SculptForge/releases/latest)** (early test build, free)
+
+- Tablets, phones and Chromebooks, Android 9 or later, with touch and pen; not in an app store, so you sideload the `.apk`.
+- Take the `.apk` from the latest release: `arm64-v8a` for most phones and tablets, `x86_64` for Chromebooks with Intel or AMD. Check it against `SHA256SUMS-android.txt`.
+- Each test build is signed with a new key for now: save your sculpts outside the app, uninstall the old SculptForge, then install the new APK. A stable key is coming.
+
+Every link gets the newest version straight from GitHub. **[install/](install/README.md)** lists every package (.deb, .rpm, ARM64, portable .zip, Arch). Or install with one command:
+
+```sh
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/islandmed/SculptForge/main/install/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://raw.githubusercontent.com/islandmed/SculptForge/main/install/install.ps1 | iex
+
+# Windows (Scoop; the portable .zip, updated with `scoop update sculptforge`)
+scoop bucket add sculptforge https://github.com/islandmed/scoop-sculptforge
+scoop install sculptforge
+```
+
+The builds aren't code-signed yet:
+- **macOS:** right-click the app and choose **Open** the first time
+- **Windows:** if SmartScreen appears, choose **More info → Run anyway**
+
+Studio builds ([Rez](packaging/rez/package.py)), older versions and checksums are on the [releases page](https://github.com/islandmed/SculptForge/releases).
+
+## More
+
+[Features](docs/features.md) · [Pipelines and automation](docs/pipelines.md) · [Controls](docs/controls.md) · [Building from source](docs/building.md) · [Project layout](docs/project-layout.md) · [Studios](docs/studios.md)
+
+Video review by [askNK](https://www.youtube.com/watch?v=8oMCKB_7TRs). If sculptforge.app is blocked on your network, the [guide is on GitHub](docs/guide/index.md) too.
+
+## Privacy
+
+SculptForge has no telemetry, no account and no servers of its own. Once a day it can check whether a newer version is out (a small file from the website; nothing about you is sent, and Preferences > Updates turns it off). AI features are optional and talk directly to the service you choose; [what is sent where](docs/ai-services.md).
+
+## Membership
+
+SculptForge is free, and nothing in the app is ever paywalled. Every release stays free for everyone; bug-fix and security releases go out to all the same day.
+
+- **[Member](https://sculptforge.app/support.html?utm_campaign=github)** ($5 / month or $48 / year, cancel anytime):
+  - Early builds: the next version before everyone else (from SculptForge 2027, each release about two weeks early)
+  - The monthly feature vote: pick what we build next
+  - Member Requests: one guaranteed request a month, built first and credited to you
+  - A personal 20% code for the shop, the #members channel on Discord, and your name in the [credits](https://sculptforge.app/supporters.html)
+  - The first 100 members are Founding Members: the Founder role on Discord for good, their name in the credits and their price locked for as long as they stay
+- **[Studio](https://sculptforge.app/studios.html?utm_campaign=github#membership)** (a personal quote for the whole studio, any number of artists; [get in touch](https://sculptforge.app/studios.html?utm_campaign=github#membership)): your own isolated build with your assets built in, a pinned version with security fixes, an offline signed installer, support and a private channel.
+
+<!-- Studio members' logos go here. -->
+
+## Contributing
+
+Contributions are welcome: bug reports, brushes, docs and code. Read [CONTRIBUTING.md](CONTRIBUTING.md) (outside pull requests need a one-time
+[Contributor Licence Agreement](docs/CLA.md) comment)
+and the [Code of Conduct](CODE_OF_CONDUCT.md). For questions, tips and showing your work, join the
+[SculptForge Discord](https://discord.gg/gWrYkEmQhH); bugs and feature requests go to [GitHub issues](https://github.com/islandmed/SculptForge/issues). Please report security issues privately (see
+[SECURITY.md](SECURITY.md)).
+
+## License
+
+Copyright © 2026 The SculptForge contributors.
+
+SculptForge is free software, licensed under the [GNU General Public License v3.0 or later](LICENSE), with the
+[SculptForge Scripting Exception](LICENSE-EXCEPTION.md): scripts, add-ons and tools that use SculptForge only through
+its Python API, command line, MCP server or plug-in SDK can be under any licence. You own everything you make with
+it; the GPL covers the program, not your models. Third-party components and their
+licences are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<sub>SculptForge is an independent project and is not affiliated with or endorsed by Epic Games,
+Autodesk, Pixar, the Khronos Group, Hugging Face, Tencent, Microsoft, Stability AI, Anthropic, fal or Meshy.
+Unreal and Unreal Engine are trademarks of Epic Games, Inc. FBX is a trademark
+of Autodesk, Inc. glTF is a trademark of the Khronos Group Inc. Other names are trademarks of their respective
+owners.</sub>
+
+---
+
+- **关联条目**：daily/2026-12-03.md 条目 7；详尽版 daily/details/2026-12-03-open-toolchain.md
