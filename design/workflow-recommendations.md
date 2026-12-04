@@ -73,6 +73,7 @@
 > - godot-ai-skill 文档防腐 CI（已存档未收录）：文档引用失效即 CI 红，防 agent 面文档腐化。
 > - godot-starter-gda 检索基准线（已存档未收录）：hit@5=0.88 / MRR=0.74，文档检索类小样的对照参考线。
 > - 侦察口径三项经验：gameschart 域名过期（ERRP 页）死链弃录不臆测；GitHub Trending 连续无游戏项目→降频周查；arXiv cs.SD 34 条无游戏直接相关论文→音频类雷达降周频专题化。
+> - Web 导出体积预算卡口候选：godot-web-size-report（条目 4）单文件 Python 零依赖，`--budget-mb` 超限 exit 1（实测官方模板 wasm 39.5MB raw / 8.0MB brotli-9）——settle_gate 构建步骤的现成体积预算门。
 
 ## 3. 推荐工作流（按优先级）
 
@@ -87,6 +88,8 @@
 改动成本≈0，只差执行纪律。**建议把「每日筛 1~3 条建 research-brief」写进每日雷达流程。**
 
 > 2026-11-28 更新（C 路学术回报，daily/2026-11-28.md）：内容生成类实验须自带「agent 试玩→可玩性评分→再生成」回路——Play2Evolve 首次跑通完整闭环（GameCraft-Bench 60.05 vs 基线 50.81/52.46；人工评分 3.67 vs 2.38/2.43），评分 agent 与生成 agent 分离以防自我偏好；三阶段划分（初始化→精修→进化）可直接当 exp 分支阶段模板（条目 19）。
+
+> 2026-12-03 更新（daily/2026-12-03.md）：实验工单模板吸收「对齐验收（基线）先行 + 改进项分层标注」两段式——Modern Stunts 用 6907 个社区重放逐 tick 对齐把「像原版」变成可测命题（条目 34）、Pomme 用对原版服务器实跑的 in-game 测试截图公开证据链（条目 30）、open-ultima8「先按原规则对齐再谈改进」（条目 31）；复刻类第三方素材逐项 credit + 不 ship 原版文件列入沉淀门禁；OpenPixel 一实验一目录（poster.webp/source.js/README.md 免构建）可作 exp 组织样板（条目 27）。
 
 ### 3.2 美术资产管线（CPU-only 约束下的现实路径）
 
@@ -110,6 +113,8 @@
 > - tilemaplayer Blob47Bitmask 数据契约（已存档未收录）：47-tile autotile 位掩码可作 Tiled/Godot 地形数据契约参照。
 > - 归档纪律内化样本：条目 3 pivot 台账仓库的「正典归档唯一 + 重复档移 deprecated/」处理（sources/2026-12-03-sprite-anchor-relay-aseprite-godot-pivot.md）。
 > - forma（条目 1，GPL）纯 Rust 无头 3D 建模引擎：借「无头建模基准方法论」不引依赖，GPL 进程边界先小样验证；obscura（已存档未收录）headless Godot 渲染需 GPU + Godot 4.8，仅架构参考。
+> - Pixelbolt（条目 39）资产源码化路线：recipe JSON 进 Git、渲染 PNG 进 MinIO，`DISABLE_TELEMETRY=1`——与「大资产不进 Git」同构。
+> - isometric-game-skills（条目 40）领域知识打包范式：21 份 SKILL.md 把像素等距游戏知识按域拆分沉淀——free-tex-packer-cli 调用坑（runbook §3）可仿此沉淀为 SKILL.md。
 
 ### 3.3 AI playtest 管线（建议下一个 exp）
 
@@ -168,6 +173,7 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 | 15 | 美术三件试装：pixelkit + sigil-loom + spritecast（条目 23/24/38，全 CPU） | 中 | ★★ |
 | 16 | salt 音乐语言小样：.slt 符号谱进 Git、渲染 WAV 进 MinIO，验证 Godot loop 元数据（条目 42） | 低 | ★★ |
 | 17 | AI playtest 小样补两件：自写 validator 当裁判 + 防呆熔断参数（MAX_CONSECUTIVE_ERRORS/STUCK_THRESHOLD，12-03） | 低 | ★★★ |
+| 18 | Web 导出体积预算卡口小样：godot-web-size-report 接 settle_gate 构建步骤（条目 4，单文件零依赖，成本低） | 低 | ★★ |
 
 ## 5. 本文档的迭代机制
 

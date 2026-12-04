@@ -156,7 +156,7 @@
 ## 条目 40｜isometric-game-skills — 等距游戏领域知识打包成 21 个 SKILL.md
 
 - **类型**：AI 应用实践（Claude Code skill 合集，等距游戏领域）
-- **来源 URL**：https://github.com/andrea-koeman/isometric-game-skills
+- **来源 URL**：https://github.com/0xheycat/isometric-game-skills
 - **抓取日期**：2026-12-03
 
 ### 事件与时间线
@@ -183,7 +183,7 @@
 ## 条目 41｜pixtuoid — 多 agent 的像素办公室 TUI（品类成型信号）
 
 - **类型**：AI 应用实践（多 agent 可视化终端应用，Rust）
-- **来源 URL**：https://github.com/takashirome/pixtuoid
+- **来源 URL**：https://github.com/pixtuoid/pixtuoid
 - **抓取日期**：2026-12-03
 
 ### 事件与时间线
@@ -210,7 +210,7 @@
 ## 条目 42｜salt — 游戏音频的文本化：.slt 谱例 + live 动态音乐引擎
 
 - **类型**：AI 应用实践（游戏音频 tracker 谱例语言 + MCP server，Rust）
-- **来源 URL**：https://github.com/salt-audio/salt
+- **来源 URL**：https://github.com/SaltyScientistStudios/salt
 - **抓取日期**：2026-12-03
 
 ### 事件与时间线
