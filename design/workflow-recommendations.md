@@ -75,6 +75,12 @@
 > - 侦察口径三项经验：gameschart 域名过期（ERRP 页）死链弃录不臆测；GitHub Trending 连续无游戏项目→降频周查；arXiv cs.SD 34 条无游戏直接相关论文→音频类雷达降周频专题化。
 > - Web 导出体积预算卡口候选：godot-web-size-report（条目 4）单文件 Python 零依赖，`--budget-mb` 超限 exit 1（实测官方模板 wasm 39.5MB raw / 8.0MB brotli-9）——settle_gate 构建步骤的现成体积预算门。
 
+> 2026-12-04 更新（daily/2026-12-04.md）：
+> - skills 生态同日成谱系（条目 2/3/4/5/6）：godot-skills 1.1.2（MIT，64★，Godot 4.7.2 版本精确匹配本机引擎）、blender-skills 1.4.1（MIT，4670★）、rust-blender-mcp（Apache-2.0）、aseprite-studio-mcp（MIT，GUI WebSocket + Staged CLI 双模式）、stackproof（MIT，162 任务基准实测）——引擎/3D/像素三域同日齐更新。
+> - stackproof「版本锚定 + 可重跑基准」进自建 skill 验收标准候选：SKILL.md 标注适用版本、验证任务可重跑、产出可 diff。
+> - aseprite-studio-mcp 的 run_lua 与薄 MCP「不接受动态代码」红线冲突：Staged CLI 模式合规可选，GUI 桥 run_lua 在规约收紧前不装。
+> - 「音频基建为零」补位候选新增两件：purplemaple（条目 21，CC 循环 BGM）+ pocket-counter（条目 22，Godot SFX addon），与 salt 符号路线并列。
+
 ## 3. 推荐工作流（按优先级）
 
 ### 3.1 情报→实验闭环（最高优先，已具备全部件）
@@ -116,6 +122,8 @@
 > - Pixelbolt（条目 39）资产源码化路线：recipe JSON 进 Git、渲染 PNG 进 MinIO，`DISABLE_TELEMETRY=1`——与「大资产不进 Git」同构。
 > - isometric-game-skills（条目 40）领域知识打包范式：21 份 SKILL.md 把像素等距游戏知识按域拆分沉淀——free-tex-packer-cli 调用坑（runbook §3）可仿此沉淀为 SKILL.md。
 
+> 2026-12-04 更新（daily/2026-12-04.md）：CPU 像素五件小样排序（条目 16/17/18/19/38，五件全 CPU、咬合 runner 无 GPU 约束）——①sprite32（16，★）→ ②spritesmear（17，★，smear 帧）→ ③sprite-atlas-kit（19，★，提示词图集）→ ④undithered（18，值得深挖，53 种抖动算法，非 AI 线）→ ⑤spritebrew（38，仅存档，AGPL-3.0）；undithered 与 12-03「禁抖动清单」边界=工具级显式风格选项 vs 引擎级默认禁抖动，不冲突。spritefy（条目 20，remote MCP 上传即出域）与资产不出域红线冲突，仅存档不装。
+
 ### 3.3 AI playtest 管线（建议下一个 exp）
 
 ```
@@ -136,6 +144,8 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 > - makefun 三件验收门禁（已存档未收录）：transcript 全程溯源 / 双执行复验 / sha256 commitment。
 > - easel rollback + Hearing queue 反模式（已存档未收录）：增量回滚队列堆积的教训记录，备查不立项。
 
+> 2026-12-04 更新（daily/2026-12-04.md）：云代理试玩评估表候选（条目 36 Devin for Gaming，宣称 Godot 一级支持）——接入前四栏评估：①代码/资产外发边界；②用量与成本上限；③会话可回放性（审计）；④退出成本（锁定与迁移）。人工评审前不接入。
+
 ### 3.4 代码阶段工作流（专项代理 + 契约下发）
 
 - 任务下发用**契约模板**：目标文件白名单、验收命令（`gdlint` + `godot --headless --script tests/xxx.gd`）、禁止触碰清单。
@@ -151,6 +161,10 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 > - unity-cli-loop 的 execute-dynamic-code（条目 36）是黑名单条款活样本：选型见名即拒。
 > - GameMaker 采纳 Godot AI 贡献准则（条目 13）：上游 PR 前先查项目 AI 政策；对外发布物「人类制作 / AI 明确标注」二分。
 > - godot-ai-skill 文档防腐 CI（已存档未收录）：引用失效即 CI 红，agent 工具文档纳入防腐范围。
+
+> 2026-12-04 更新（daily/2026-12-04.md）：
+> - AI 用量台账纪律候选（条目 34 反面教材：Foxhound 烧穿 Rockstar 组织级 Claude 配额被吊权限）：代理/云服务用量记周台账、配额告警前降级、禁单点依赖组织级 key。
+> - AI 治理进合同与许可文本阶段（条目 10 Activision QA 工会首份合同 AI 单方部署护栏 + 条目 12 BitCraft license 禁 AI 训练）：引用上游资产前先读许可文本 AI 条款。
 
 ## 4. 改进建议清单（可执行，按优先级）
 
@@ -174,6 +188,11 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 | 16 | salt 音乐语言小样：.slt 符号谱进 Git、渲染 WAV 进 MinIO，验证 Godot loop 元数据（条目 42） | 低 | ★★ |
 | 17 | AI playtest 小样补两件：自写 validator 当裁判 + 防呆熔断参数（MAX_CONSECUTIVE_ERRORS/STUCK_THRESHOLD，12-03） | 低 | ★★★ |
 | 18 | Web 导出体积预算卡口小样：godot-web-size-report 接 settle_gate 构建步骤（条目 4，单文件零依赖，成本低） | 低 | ★★ |
+| 19 | skills 试装小样：godot-skills + blender-skills（条目 2/3，MIT，godot 侧版本与本机 4.7.2 精确匹配），按 stackproof 式验收（版本锚定+可重跑+可 diff，条目 6）评审 | 低 | ★★★ |
+| 20 | CPU 像素五件小样排序：sprite32 → spritesmear → sprite-atlas-kit → undithered → spritebrew（条目 16/17/19/18/38） | 中 | ★★ |
+| 21 | 音频零位补位评估：purplemaple 循环 BGM + pocket-counter Godot SFX addon（条目 21/22，与 salt 并列） | 低 | ★★ |
+| 22 | AI 用量台账模板 + 云代理试玩评估表起草（条目 34/36） | 低 | ★★ |
+| 23 | rust-blender-mcp 对照小样（条目 4，事务化编辑 vs 现行 blender --background；先核本机 apt 版本对 4.2+ 门槛） | 低 | ★ |
 
 ## 5. 本文档的迭代机制
 

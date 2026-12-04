@@ -34,6 +34,7 @@
 > 2026-12-01 更新（条目 26/27）：①平台类玩法立项即内置「forgiveness 七件套」checklist（coyote time / jump buffering / 变高跳 / 下落重力加成 / apex hang / corner correction / hit-stop，验收逐项打勾；起始帧数看原文表格，正确值靠自己的关卡与手感调，不抄别家数字）；②手感参数禁止硬编码，一律进 config/debug 菜单免重编译调参；固定时间步跑移动与计时器；③像素游戏镜头抖动取整到整游戏像素（分数偏移会糊像素）写入渲染规约；④Tiled 关卡采用 Blueprint+Automapping 双层制：rules.tmx 纯数据进 Git 与代码同权 PR 评审，规则改动必须在「能触发全部规则的测试地图」上验证后才合入。
 > 2026-12-02 更新（条目 38/41/46/32）：①nexu QA 环四段式（50-tick 无头冒烟 → 3 层确定性平衡模拟 → headless Chromium playtest → FFmpeg 预告片）可作机器化自测门禁参考（条目 38）；②skill 沉淀三要素：实战出处 + 可调参数 + 踩坑记录，缺一不算沉淀（条目 41）；③回写两项：「修正堆积时重启」「Start from the problem」；不采纳两项留档备查——No code comments / No time estimates 与团队评审制冲突（条目 46）；④版本号人工指定注入构建产物，不从 git 提交历史反推（Raymond Chen，条目 32）。
 > 2026-12-03 更新（daily/2026-12-03.md）：①工具契约红线：写入类工具返回**事后真实状态**，绝不回显请求参数——「已发送」≠「已生效」，验收读终态（gdharness，已存档未收录）；②文档防腐 CI：agent 工具/技能文档的引用失效即 CI 红（godot-ai-skill，已存档未收录）；③unity-cli-loop 的 execute-dynamic-code（条目 36）是「禁止动态代码执行」黑名单条款活样本，选型见名即拒；④上游 PR 前先查项目 AI 政策，对外发布物「人类制作/AI 明确标注」二分（GameMaker 采纳 Godot AI 贡献准则，条目 13）；⑤makefun 三件验收门禁：transcript 全程溯源 / 双执行复验 / sha256 commitment（已存档未收录）。
+> 2026-12-04 更新（daily/2026-12-04.md）：①skill 验收标准候选（stackproof，条目 6）：版本锚定（SKILL.md 标注适用版本）+ 验证任务可重跑 + 产出可 diff，自建 skill 验收照此三件；②run_lua 红线活样本（aseprite-studio-mcp，条目 5）：Staged CLI 模式合规可选，GUI 桥动态执行默认禁用——「只传参数、不接受动态代码」的 Aseprite 版判例；③同窗 skills 谱系（godot-skills/blender-skills，条目 2/3）试装走 exp 分支先验证再定。
 
 ## 3. 美术资产阶段
 
@@ -54,6 +55,7 @@
 > 2026-12-01 更新（条目 9/25/28）：①AI 生成像素画清洗定序：生成 → 确定性调色板粗洗（aseprite-reduce-colors，OKLab k-means++ 固定种子可复现）→ CNN 机检（pixel-artist-skill）→ 人修；②美术立项先建 moodboard 且参考来源可追溯；地形/地图类素材优先真实数据源（NASA/Mapzen）而非程序化凑数（条目 25）；③像素技法先查 Saint11 教程目录（79 部清单已入档可 grep），引用只链原站不转载 GIF 进 Git/MinIO——免费阅读 ≠ 可转载（条目 28）。
 > 2026-12-02 更新（条目 47/48/29/36/37/43）：①atlas-palette-swapper-mcp-lite 是薄 MCP 正面样板：只传参数、无网络调用、无 key、单文件可审计（sha256 pin），Aseprite/Tiled 薄封装对齐此标准（条目 47）；②mob-ase-pipeline 校验不变量清单候选进 settle_gate 资产审计：逐 tag 像素级 verify（raw RGBA 对源图比对）、尾部全透明格=padding 裁掉 / 前部内部=报错、裁后帧数精确等于 expect_frames、失败绝不打 PASS 标记（条目 48）；③PAPify 推理期约束直接产合规像素纹理 vs 事后像素化，exp 小样 2~4 张对比两条路线（条目 29）；④xprite-phase 相场法像素天气 bake 85-100ms/帧 CPU 可行，但输入须分层图（条目 36）；⑤world-kit 件表 schema（slot/hole·fits/attach/layer）可借作组装类素材的数据契约（条目 37）；⑥AIprite 免费云端 API（NVIDIA NIM）为无 GPU 草稿备选，exp 三问：三视图一致性 / 索引色合规 / 限流重试（条目 43）。
 > 2026-12-03 更新（daily/2026-12-03.md）：①美术试装三件候选（全 CPU）：pixelkit（条目 23，零依赖 TS 图像转像素画，OKLab 调色板优先投票）、sigil-loom（条目 24，6 种 seedable 法术特效导 Godot 4/Aseprite/PNG，0★ 先小样）、spritecast（条目 38，exp 对照实验）；②像素渲染纪律：Nearest 过滤 + 禁抖动清单（imersa，已存档未收录）；COLOR 双乘坑 + Godot 4.4 着色器预编译 320ms→30ms（ziva，已存档未收录），预编译可入 settle_gate 构建步骤；③cg-wfc mission graph×WFC 混合 PCG（已存档未收录）：关卡版风格契约参照；④blender-3d-assets-skill K.report() 结构化自检报告可挂 CI 资产审计（已存档未收录）；⑤tilemaplayer Blob47Bitmask 47-tile autotile 位掩码可作地形数据契约（已存档未收录）；⑥归档纪律内化：正典归档唯一 + 重复档移 deprecated/（条目 3 pivot 台账处理即样本）；⑦forma（条目 1，GPL）只借无头建模方法论不引依赖，GPL 进程边界先小样；obscura（已存档未收录）需 GPU 仅架构参考；⑧Pixelbolt（条目 39）资产源码化：recipe JSON 进 Git、渲染 PNG 进 MinIO，`DISABLE_TELEMETRY=1`；⑨复刻/衍生资产纪律：不 ship 原版文件、第三方素材逐项 credit（条目 34：Chocolate Stunts/PlayStunts，CC BY-SA 4.0+OFL；AI 上采样图与 AI 配乐均须标注），列入沉淀门禁检查项。
+> 2026-12-04 更新（daily/2026-12-04.md）：①CPU 像素五件试装排序（条目 16/17/19/18/38）见 workflow §3.2，exp 先行；②spritefy（条目 20，remote MCP 上传即出域）与资产不出域红线冲突，仅存档不装；③溯源审计新增「许可文本 AI 条款」检查项（条目 12 BitCraft license 禁 AI 训练）：引用上游资产先读许可文本 AI 条款再入库。
 - **命名规范**：`<域>_<对象>_<动作>_<帧序>` （如 `player_run_04.png`），审计脚本可校验。
 
 ## 4. 叙事 / 音频 / NPC 阶段
@@ -67,6 +69,7 @@
 > 2026-11-27 更新：纯本地 CPU 的作曲路线已存在（music-skill，逐音符乐谱→渲染→混音，输出 Godot loop 元数据，条目 18），音频小样不必先上云 API；SoundFont 全量 8 GB，先装最小音色集验证。
 > 2026-12-02 更新（条目 35/22/45）：①SFX 响度规约候选：Effects −20 / Voice −16 / Music −20 / Ambience −24 LUFS，峰值 ≤−1 dBFS，WAV smpl chunk 写循环点，Godot 4 用 AudioStreamRandomizer .tres 管随机变体（chomp，条目 35）；②NES chiptune 文本到音乐再证「符号表示」是 CPU-only 音频选型主证据（条目 22）；③halxp 分项成本表模板：Claude Opus $3.5-6/hr + ElevenLabs ~$1/hr + Edge TTS 免费 ≈ $5-7/hr，引用须标时效防过期；其 AGPL v3 有传染性，只借鉴不 fork（条目 45）。
 > 2026-12-03 更新（daily/2026-12-03.md）：①salt 音乐语言（条目 42）补强符号路线：.slt 符号谱进 Git、渲染 WAV 进 MinIO，薄 MCP 正面样本；arXiv cs.SD 一批 34 条无游戏直接相关论文——音频类雷达降周频专题化；②音频基建仍为零，本条目为立项方向信号，LUFS 响度规约沿用 12-02 chomp 条目；③dialogue-studio Fact Atlas 事实图谱（已存档未收录）：世界观事实结构化防设定漂移，叙事配置工具的 settle_gate 候选；④NPC/agent 记忆双路线：Lumine 2（条目 16）显式双时间尺度记忆 / PRISM（条目 18）隐式记忆 token+GRU 门控双速（MCU All 59.0%），共同点为事件日志式状态沉淀；记忆类评测沿用 §5 去污染口径。
+> 2026-12-04 更新（daily/2026-12-04.md）：音频零位补位候选新增两件（跟进 12-03「音频基建仍为零」）：purplemaple 循环 BGM（条目 21，CC 授权）与 pocket-counter Godot SFX addon（条目 22），与 salt 符号路线并列；入库前统一过 chomp LUFS 响度规约（12-02 条目 35），exp 先行。
 
 ## 5. 测试 / QA 阶段
 
@@ -82,6 +85,7 @@
 > 2026-12-01 更新（条目 19/20/23/24）：agent 自动测试实验的三条候选路线——EPGA 原始像素去先验化自学；ADEPT「程序化专家读内部状态当裁判」（Godot 侧用 GDScript 暴露内部状态，零数据成本合成验证轨迹+逐步判分，绕开无人工示范死结）；PlaySmith 编译摊销（知识编译成代码，评估零 token）。游戏生成实验的验证标准显式引用「anchor rubric（核心需求固定）+ evolving rubric（当轮改进目标）」双层结构。
 > 2026-12-02 更新（条目 44/3/48/24/49/25）：①测试卫生学：AI playtest 每轮全新安装 + 独立存档 + 退出清理，防脏状态污染判读（SpireStage，条目 44）；②判读器可信度用「埋 bug 验证法」自证：预埋 17 个 bug 报 FAIL 其中 14 个 verified，证明判读非空转（game-qa-agent，条目 3）；③fail-never-PASS + 退出码三分 0/1/2（0 过 / 1 验证失败 / 2 环境缺失）写入 CI 脚本规范（条目 48）；④LiveCraft：verifier 用 GDScript 直读游戏状态，工具接口胜纯视觉 1.7-2.7×（条目 24）；⑤游戏内桥三原则：状态通道优先 / 注入三件套（备份 + dry-run + 可卸载）/ 静默失败配显式校验（条目 49）；⑥Alpha-Kitten 多口径计胜协议防「固定对手悖论」，自博弈评估须换对手池（条目 25）。
 > 2026-12-03 更新（daily/2026-12-03.md）：①判分器必须用自写 validator（xda 三 agent 横评，已存档未收录），agent 不自评——与埋 bug 验证法（12-02 条目 3）构成判分器可信度双证；②防呆熔断参数进 CI 脚本规范：MAX_CONSECUTIVE_ERRORS=3 / STUCK_THRESHOLD=3（game-agent-lab，已存档未收录）；③去污染评测法：评测集与训练/微调数据隔离，防「背题」虚高（条目 22 SpireBench 的 AlphaDefect 对照集）；④easel rollback + Hearing queue 反模式记录备查不立项（已存档未收录）；⑤「资产好 ≠ 整合好」（3AGameFactory，条目 17）：AI 生成资产验收以可玩整合体为最终验收物，不认单件质量；⑥CounterStrike-25K（条目 19）：多视角 replay 攒自有对局数据是 2D/TopDown 游戏零成本数据管线，评测数据注意去污染（职业素材 license 条款未及核实）。
+> 2026-12-04 更新（daily/2026-12-04.md）：云代理试玩（条目 36 Devin for Gaming，宣称 Godot 一级支持）= AI playtest 新形态：外部云 agent 替代本地 headless 试玩，接入前过四栏评估表（代码/资产外发边界、用量成本、会话可回放性、退出成本，见 workflow §3.3），人工评审前不接入。
 
 ## 6. 本地化 / 打包 / 发行阶段
 
@@ -93,6 +97,7 @@
 > 2026-11-27 更新：Steam 10 月新作披露率 49.9%~54.3%，评论 <10 的小游戏披露率 47% 而大作仅 14%——主动披露已是小团队常态，从第一版就按预生成内容如实勾选（条目 30）；措辞参考「诚实披露+人工把关」正反案例（条目 29/34）。
 > 2026-12-02 更新（条目 16/17/18/19/20）：①Valve 取消 2027-02 Next Fest 整顿，档期风险纳入发行计划；itch.io Next Fest 2027-02-15 可倒排；报名硬门槛 AI 披露不完整直接拒（条目 16）；②Steam 新作 AI 披露率 2024 12% → 2026 41%（+455%）但 83% 披露作品 CCU<10——披露是入场券不是卖点（条目 17）；③中外态度分化（GDC 调研仅 8% 3A 开发者正面评价 vs 中国「没有反 AI 浪潮」），出海披露文案按市场分区起草（条目 19）；④SAG-AFTRA Pre-Funding Pitch IMA：立项涉及 AI 配音须查互动媒体协议合规（条目 20）；⑤decomp.dev sunset 教训：无许可证仓库禁止 fork 与二次分发（条目 18）。
 > 2026-12-03 更新（daily/2026-12-03.md）：①Xbox 开发者新政（条目 10，取消概念审批 + 发行流程 AI 代理化）：多平台发行 checklist 候选，团队仍以 Steam+itch 为主；②Sweeney「AI slop = scarlet letter」警示：支撑 §0.1 人审红线，行业侧印证；③unity-spark（闭源 beta）与 unity-cli-loop（开源 CLI）路线分化记录备查；④EAC Linux v2 仍不支持 Steam Deck（已存档未收录）：反作弊选型影响 Linux/Deck 发行口径；⑤价值锚点：Krafton 5270 亿韩元 AI 基建（条目 11）/冯骥「后 AI 时代」（条目 12）——AI 提效不接管核心乐趣决策。
+> 2026-12-04 更新（daily/2026-12-04.md）：发行检查单新增两行（跟进 12-03 Xbox 新政条目 10）：①备份渠道预案——单渠道拒发不致命（条目 28 Horses 被 Steam/Epic 拒发后获 GOG 周年版上架）；②成就结构合规——Xbox 终结成就堆叠（条目 30），成就设计期核对平台规则。AI 克隆宣发纪律（条目 13/37）：AI 克隆简单玩法加速同质化，「披露越多死得越快」/「build more than we show」——宣发少说多做 + 署名资产对冲。
 - **版本发布**：只走人工确认的流程（团队规约禁止行为沿用）。
 
 ## 7. 八大陷阱与对策（源自 research.md 基线，条目待每日雷达更新）
@@ -124,3 +129,4 @@
 - 2026-12-01 补充（v0.1 追加）：§2 手感七件套与 Tiled 蓝图工作流、§3 像素清洗定序 + moodboard/Saint11 纪律、§5 agent 测试三路线与双层 rubric、§7 增至八大陷阱（来源见 daily/2026-12-01.md 条目 23/24/25/26/27/28/29）。
 - 2026-12-02 补充（v0.1 追加）：§2 nexu QA 四段式 / skill 沉淀三要素 / 版本号注入、§3 薄 MCP 样板 + 资产校验不变量清单 + PAPify 对比 + 天气 bake + 件表 schema + AIprite 备选、§4 SFX 响度规约与 chiptune 符号路线 + halxp 成本表、§5 测试卫生学 + oracle 验证 + 游戏内桥三原则 + 多口径计胜、§6 档期风险与披露数据与许可红线（来源见 daily/2026-12-02.md 条目 16/17/18/19/20/22/24/25/29/32/35/36/37/38/41/43/44/45/46/47/48/49）。
 - 2026-12-03 补充（v0.1 追加）：§2 工具契约红线 / 文档防腐 CI / GameMaker 准则 / makefun 门禁、§3 美术三件试装 + 像素渲染纪律 + 归档纪律内化 + forma GPL 边界、§4 salt 音乐语言 + Fact Atlas、§5 自写 validator + 防呆熔断 + 去污染评测、§6 Xbox 新政 / Sweeney 警示 / EAC-Deck / 价值锚点、§8 $/success 选型口径 + 检索基准线（来源见 daily/2026-12-03.md 36 条目与 20 份已存档未收录候选）；补遗追加：§3 补 ⑧⑨ 资产源码化与复刻 credit 纪律、§4 补 ④ NPC 记忆双路线、§5 补 ⑤⑥ 整合体验收与 replay 攒数据、workflow §3.1 补两段式对齐验收 + §4 建议新增 #18 体积预算卡口。
+- 2026-12-04 补充（v0.1 追加）：§2 skill 验收三件 / run_lua 红线活样本 / skills 谱系 exp 先行、§3 CPU 像素五件排序 + spritefy 出域红线 + 许可文本 AI 条款检查项、§4 音频零位补位 purplemaple/pocket-counter、§5 云代理试玩四栏评估、§6 发行检查单补备份渠道 + 成就合规与 AI 克隆宣发纪律、workflow §2~§3.4 四处更新 + §4 建议新增 #19~#23（来源见 daily/2026-12-04.md 条目 2/5/6/12/16~22/28/30/34/36/37/38 与已存档未收录候选）。
