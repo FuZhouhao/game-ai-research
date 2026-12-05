@@ -81,6 +81,10 @@
 > - aseprite-studio-mcp 的 run_lua 与薄 MCP「不接受动态代码」红线冲突：Staged CLI 模式合规可选，GUI 桥 run_lua 在规约收紧前不装。
 > - 「音频基建为零」补位候选新增两件：purplemaple（条目 21，CC 循环 BGM）+ pocket-counter（条目 22，Godot SFX addon），与 salt 符号路线并列。
 
+> 2026-12-05 更新（daily/2026-12-05.md）：
+> - MCP 供应链风险首次量化（条目 2 mcp-surface-lock）：94% MCP 服务端可直接访问文件系统、128,847 个声明工具面仅 5,604 有锁文档（发布方声称、本次未跑）——「薄 MCP 白名单」规约方向被业界数据背书。
+> - 「MCP 引擎桥 ✅ 超出」判定补供应链维度：能力超出 ≠ 可直接装，接入评审新增五查（license/安装面/动态执行面/维护活跃度/出域面，见 §3.4 与规约 §2），条目 1 safety-hooks 作运行时兜底、条目 3 blender-ai-mcp-addon 作反面教材（execute_code + 刷星三件证据）。
+
 ## 3. 推荐工作流（按优先级）
 
 ### 3.1 情报→实验闭环（最高优先，已具备全部件）
@@ -124,6 +128,8 @@
 
 > 2026-12-04 更新（daily/2026-12-04.md）：CPU 像素五件小样排序（条目 16/17/18/19/38，五件全 CPU、咬合 runner 无 GPU 约束）——①sprite32（16，★）→ ②spritesmear（17，★，smear 帧）→ ③sprite-atlas-kit（19，★，提示词图集）→ ④undithered（18，值得深挖，53 种抖动算法，非 AI 线）→ ⑤spritebrew（38，仅存档，AGPL-3.0）；undithered 与 12-03「禁抖动清单」边界=工具级显式风格选项 vs 引擎级默认禁抖动，不冲突。spritefy（条目 20，remote MCP 上传即出域）与资产不出域红线冲突，仅存档不装。
 
+> 2026-12-05 更新（daily/2026-12-05.md）：像素清洁管线插入点四件全 CPU（条目 20/21/22/23）——pixelcore（20，★）光照 agent skill、PixelRefiner v1.1.3（21，★）浏览器内清洁、sprite-sheet-inspector（22，★）离线 sprite 表 QA+Godot 4 .tres 直出（先核验扩展 ID，暂不进正式管线）、Jeff-FX-forge（23，★）33 个代码绘制特效 CLI 直出 Aseprite JSON；与 12-04 CPU 像素五件衔接——五件管「生成」、本四件管「生成后清洁/QA/特效」，exp 小样同批跑，排序见 §4 建议 #25。
+
 ### 3.3 AI playtest 管线（建议下一个 exp）
 
 ```
@@ -166,6 +172,10 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 > - AI 用量台账纪律候选（条目 34 反面教材：Foxhound 烧穿 Rockstar 组织级 Claude 配额被吊权限）：代理/云服务用量记周台账、配额告警前降级、禁单点依赖组织级 key。
 > - AI 治理进合同与许可文本阶段（条目 10 Activision QA 工会首份合同 AI 单方部署护栏 + 条目 12 BitCraft license 禁 AI 训练）：引用上游资产前先读许可文本 AI 条款。
 
+> 2026-12-05 更新（daily/2026-12-05.md）：
+> - MCP 接入前五查清单候选 + 运行时兜底（条目 1/2/3）：五查=license 兼容 / 安装面（npm/pip 供应链）/ 动态执行面（execute_code 一票否决）/ 维护活跃度（刷星三件证据核查）/ 出域面（remote MCP 上传）；兜底=claude-code-safety-hooks 式 PreToolUse 拦截高危命令与出域请求（条目 1，★）。
+> - agent 长任务「构建+哈希缓存+自检」规约候选（条目 34 lest C64）：冷构建 25s/热增量 5s（发布方声称、本次未跑）+ 写盘前五类机检；反面条目 35 doom-mcp-app：agent 逐帧操作效率墙 + GPL-2.0 传染性——长任务必须走状态通道/批量接口，禁逐帧往返。
+
 ## 4. 改进建议清单（可执行，按优先级）
 
 | # | 建议 | 成本 | 优先级 |
@@ -193,6 +203,11 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 | 21 | 音频零位补位评估：purplemaple 循环 BGM + pocket-counter Godot SFX addon（条目 21/22，与 salt 并列） | 低 | ★★ |
 | 22 | AI 用量台账模板 + 云代理试玩评估表起草（条目 34/36） | 低 | ★★ |
 | 23 | rust-blender-mcp 对照小样（条目 4，事务化编辑 vs 现行 blender --background；先核本机 apt 版本对 4.2+ 门槛） | 低 | ★ |
+| 24 | MCP 接入前五查清单成文 + claude-code-safety-hooks 运行时兜底试装（条目 1/2/3，反面样本 blender-ai-mcp-addon 入册） | 低 | ★★★ |
+| 25 | 像素清洁管线四件小样：pixelcore 光照 → PixelRefiner 清洁 → sprite-sheet-inspector QA → Jeff-FX-forge 特效（条目 20/21/22/23，全 CPU，与 #20 五件同批） | 中 | ★★ |
+| 26 | 音频代码路线小样：blink-sound-pack numpy 合成 SFX 实听 + chipwave 种子 chiptune Godot 移植评估（条目 24/25，产物过 chomp LUFS 规约） | 低 | ★★ |
+| 27 | agent 长任务三件套小样：哈希缓存增量构建 + 写盘前机检（条目 34，反面条目 35 效率墙 + GPL-2.0 不引用） | 中 | ★★ |
+| 28 | arXiv 基准跟踪降频：GameStation/CounterPlay 仅存档，等代码放出再升级（条目 26/27） | 低 | ★ |
 
 ## 5. 本文档的迭代机制
 
@@ -201,3 +216,4 @@ godot --headless 跑自动试玩脚本（随机输入/脚本输入）
 - 规约正文见 [dev-standards-draft.md](dev-standards-draft.md)。
 - 2026-12-02 补充：工具实操类发现（mob-ase 的 AsepriteWizard `_` 前缀坑、asedot 路径探测、atlas 调用速查）属 game-team-research-pipeline 的 runbook 回写项，走该仓库 PR 流程；本仓库只记候选，不直接改 runbook。
 - 2026-12-03 补充：未收录候选项一律以「已存档未收录」标注引用（对应 sources/ 归档 + 速览检索覆盖清单，无条目号）；升级为条目级建议时回填 daily 条目号。
+- 2026-12-05 补充：MCP 选型新增「接入前五查 + 运行时兜底」两层防线（§2/§3.4，条目 1/2/3）；像素管线新增「生成后清洁/QA/特效」环节（§3.2，条目 20~23）；agent 长任务新增「构建+哈希缓存+自检」规约候选（§3.4，条目 34/35）。
